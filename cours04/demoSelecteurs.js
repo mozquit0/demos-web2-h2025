@@ -21,11 +21,20 @@ console.log("\n1. Sélecteurs par ID : getElementById");
 
 // Sélectionne l'élément ayant l'ID 'pied'
 // Affiche l'élément sélectionné
+const pied = document.getElementById('pied')
+console.log(pied)
 // Affiche le type et le nom de noeud et le contenu HTML de l'élément sélectionné
-
+console.log('type de noeud (nodeType)',pied.nodeType)
+console.log('type de noeud (nodename)',pied.nodeName)
+console.log('contenu html (innerHTML)',pied.innerHTML)
+console.log('contenu html (innerHTML)', pied.textContent)
 // Sélectionne l'élément ayant l'ID 'inexistant'
 // Affiche null
-
+const absent = document.getElementById('inexistant')
+if(absent===null)
+    console.log("il ny a pas de #inexistant dans la page");
+else
+console.log(absent)
 
 /****************************************************************
 getElementsByClassName('uneClasse') :
@@ -36,22 +45,29 @@ getElementsByClassName('uneClasse') :
 console.log("\n2. Sélecteurs par classe : getElementsByClassName");
 
 // Sélectionne les éléments ayant la classe 'nav-link'
-// Affiche la collection d'éléments sélectionnés
+// Affiche la collection d'éléments sélectionnésà
+const navLinks = document.getElementsByClassName('nav-link')
+console.log(navLinks);
 // Affiche le nombre d'éléments sélectionnés
+console.log("il y a", navLinks.length,"éléments ayant la classe nav-link")
 // Affiche le premier élément sélectionné,
-                                  // préférable à elmsClasse1[0] pour éviter les erreurs
+   console.log(navLinks[0],"est le premier élément")
+   console.log(navLinks.item(0),"est le premier élément")// préférable à elmsClasse1[0] pour éviter les erreurs
 // Parcourir les éléments d'une HTMLCollection avec boucle for... of
-
+for(const elm of navLinks){
+    console.log(elm.textContent)
+}
 // Autre méthode en convertissant la HTMLCollection en tableau avec Array.from()
-
+Array.from(navLinks).forEach(elm=>console.log(elm.textContent))
 // Sélectionne les éléments ayant la classe 'inexistant'
-
+const elmInexistant = document.getElementsByClassName('inexistant')
+console.log("il y a", elmInexistant.lengt,"elements avec la classe inexistant")
 
 // Sélectionne les éléments ayant les classes 'text-info' et 'text-uppercase'
 // l'ordre est sans importance, mais la casse est importante
-
+const elminfouppercase = getElementsByClassName("text-info text-uppercase")
 // Affiche le premier élément sélectionné
-
+console.log = (elminfouppercase.item(0))
 
 /****************************************************************
 getElementsByTagName('uneBalise') :

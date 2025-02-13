@@ -17,17 +17,25 @@ propriétés et méthodes de l'objet document.
 
 console.log("\n1. Accès à l'objet document");
 // Affiche le contenu HTML de l'objet document
-
+console.dir(document)
 console.log("\n2. Accès à des propriétés de l'objet document");
 // Affiche l'URL de la page
+console.log("url de la page",document.URL)
+console.log("url de la page",document['URL'])
 // Affiche le titre de la page
+console.log(document.title)
 // Affiche le contenu du corps de la page
 // Affiche le contenu de l'en-tête de la page
+console.dir(document.body)
 // Affiche le type de document
+console.dir(document.head)
 // Affiche les éléments enfants de la page, dans ce cas, la balise html
-
+console.log(document.doctype)
+console.log(document.children)
 console.log("\n3. Accès à des méthodes de l'objet document");
 // Ouvre un nouvel onglet avec l'URL spécifié (dans la même fenêtre de navigateur)
+//window.open('https://google.ca')
 // Ouvre une nouvelle fenêtre et y crée un document
+let nouvellefenetre = document.open('_blank')
 // Écrit dans le nouveau document ouvert
 // Écrit dans le document actuel
